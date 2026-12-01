@@ -160,6 +160,8 @@ class Invoice(BaseModel):
     A structured representation of an invoice or related billing document.
     """
 
+
+
     document_type: DocumentType = Field(
         default="invoice",
         description=(
@@ -174,6 +176,18 @@ class Invoice(BaseModel):
         default=None,
         description="Unique identifier assigned to the invoice (e.g., INV-2026-001).",
     )
+
+    invoice_number_regex: Optional[str] = Field(
+        default=None,
+        description=(
+            "Vendor-specific regular expression for matching or validating invoice_number, "
+            "sourced from RAG or historical invoices rather than invented. "
+            "Examples: '^725\\d{4}$', '^RG-\\d{6}$', '^INV-\\d{4}-\\d+$'. "
+            "Set to null if unavailable or not applicable."
+        ),
+    )
+
+
     invoice_date: Optional[str] = Field(
         default=None,
         description="Date the invoice was issued, ideally in ISO 8601 format (YYYY-MM-DD).",
